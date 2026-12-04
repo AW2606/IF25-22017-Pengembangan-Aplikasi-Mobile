@@ -39,6 +39,31 @@ Verifikasi bahwa `appModule` (di `composeApp/src/commonMain/kotlin/.../di/AppMod
 
 - **Konsep:** Koin `module { }`, `startKoin`/`stopKoin`, `KoinTest`, dependency injection sebagai cara membuat kode mudah diuji.
 
+## Coverage
+
+Proyek ini memakai plugin [Kover](https://github.com/Kotlin/kotlinx-kover) `org.jetbrains.kotlinx.kover` versi **0.9.11** (lihat `gradle/libs.versions.toml`).
+
+Perintah:
+
+```bash
+./gradlew :composeApp:desktopTest       # jalankan test commonTest lewat target desktop/JVM
+./gradlew :composeApp:koverLog          # cetak line coverage total ke konsol
+./gradlew :composeApp:koverHtmlReport   # laporan HTML: composeApp/build/reports/kover/html/index.html
+./gradlew :composeApp:koverXmlReport    # laporan XML (per kelas): composeApp/build/reports/kover/report.xml
+```
+
+Hasil pengukuran (desktopTest: `CounterTest` 3/3, `SessionLoggerTest` 1/1, `KoinModuleTest` 1/1 lulus):
+
+| Cakupan | Baris tercakup | Line coverage |
+|---|---|---|
+| **Total aplikasi** (`koverLog`) | 15 / 102 | **14,71%** |
+| `Counter` | 6 / 6 | 100% |
+| `SessionLogger` | 4 / 4 | 100% |
+| `RealClockProvider` | 1 / 1 | 100% |
+| Modul Koin `di/AppModuleKt` (`appModule`) | 4 / 4 | 100% |
+
+Angka total rendah karena kode UI (layar Compose di `App.kt`, `InstructionScreens.kt`, `main.kt`, `MainActivity`) dan resource hasil generate ikut dihitung tetapi tidak diuji oleh unit test; seluruh logika yang menjadi sasaran latihan (Counter, SessionLogger, modul Koin) tercakup 100%.
+
 ## Troubleshooting
 
 | Error | Penyebab | Solusi |
